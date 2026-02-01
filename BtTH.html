@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="UTF-8">
+    <head>
+        <meta charset="vi">
+        <title>Sách</title>
+    </head>
+    <body>
+        <script>
+            let password = prompt("Nhập mật khẩu: ");
+            let count = 0;
+
+            while(count < 3){
+                if(password === "admin123"){
+                    console.log("Đăng nhập thành công: ");
+                }else console.log(`Sai mật khẩu lần ${count+1}`);
+                count++;
+            }
+            if(count === 3){
+                console.log("Hệ thống bị khóa");
+            }else{
+                do{
+                let choice = +prompt(`
+                Chọn chức năng: 
+                1 - Nhập lô sách mới
+                2 - Vẽ sơ đồ kệ sách
+                3 - Thoát
+                `);
+                switch(choice){
+                    case 1:
+                    let soSach = +prompt("Bạn muốn nhập bao nhiêu cuốn sách?");
+                    let tongTien = 0;
+
+                    for (let i = 1; i <= soSach; i++) {
+                        let gia = +prompt("Nhập giá cuốn sách thứ " + i);
+                        if (gia <= 0) {
+                            console.log("Giá không hợp lệ, bỏ qua!");
+                            continue;
+                        }
+                        tongTien += gia;
+                    }
+
+                    console.log("Tổng giá trị nhập kho đợt này là: " + tongTien);
+                    break;
+
+                case 2:
+                    for (let khu = 1; khu <= 3; khu++) {
+                        for (let ke = 1; ke <= 5; ke++) {
+                            if (khu === 2 && ke === 3) {
+                                console.log("Khu vực " + khu + " - Kệ " + ke + " (Đang sửa chữa)");
+                                continue;
+                            }
+                            console.log("Khu vực " + khu + " - Kệ " + ke);
+                        }
+                    }
+                    break;
+
+                case 3:
+                    console.log("Thoát chương trình");
+                    break;
+
+                default:
+                    console.log("Lựa chọn không hợp lệ");
+            }
+
+        }while(choice != 3)
+            }
+        </script>
+    </body>
+</html>
